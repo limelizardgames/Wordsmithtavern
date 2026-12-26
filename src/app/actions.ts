@@ -2,6 +2,8 @@ import { effect } from '@preact/signals';
 import { CONTENT } from '../content';
 import { BARLEY } from '../content/barley';
 import { claimDailyGift, dailyGiftStatus, localDateKey } from '../game/daily';
+import { claimErrand, fillErrands } from '../game/errands';
+import { createRng, randomSeed } from '../game/rng';
 import { loadDictionary } from '../game/dictionary';
 import { createNewSave, migrateSave, type Settings } from '../game/save';
 import { buyFurniture, buyRecipe, placeFurniture } from '../game/shop';
@@ -18,6 +20,7 @@ import {
 } from '../services/platform';
 import { deleteSave, flushSave, readSave, scheduleSave } from '../services/storage';
 import { preloadTavern } from '../ui/art/renders';
+import { leaveOuting } from './outings';
 import { openTavern } from './service';
 import {
   advanceDialogue,
@@ -37,6 +40,7 @@ import {
 } from './state';
 
 let giftOfferedThisSession = false;
+const rng = createRng(randomSeed());
 
 async function fetchText(path: string): Promise<string> {
   const res = await fetch(`${import.meta.env.BASE_URL}${path}`);
@@ -48,7 +52,10 @@ export async function boot() {
   void setupNativeChrome();
 
   const raw = await readSave();
-  save.value = raw ? migrateSave(raw, CONTENT.newGame) : createNewSave(CONTENT.newGame);
+  save.value = fillErrands(
+    raw ? migrateSave(raw, CONTENT.newGame) : createNewSave(CONTENT.newGame),
+    rng,
+  );
 
   effect(() => scheduleSave(save.value));
   effect(() => {
@@ -140,9 +147,19 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
 
 export async function resetProgress() {
   await deleteSave();
-  save.value = createNewSave(CONTENT.newGame);
+  save.value = fillErrands(createNewSave(CONTENT.newGame), rng);
   giftOfferedThisSession = false;
   screen.value = 'title';
+}
+
+export function collectErrand(id: number) {
+  const before = save.value.coins;
+  updateSave((s) => claimErrand(s, id, rng));
+  const earned = save.value.coins - before;
+  if (earned <= 0) return;
+  audio.play('coin', 4);
+  haptics.success();
+  toast(`+${earned} coins for a job well done`, 'coin');
 }
 
 // ── Shop ────────────────────────────────────────────────────────────────
@@ -184,6 +201,7 @@ function handleBack(): boolean {
       modal.value.kind === 'credits' ||
       modal.value.kind === 'hint' ||
       modal.value.kind === 'serveEarly' ||
+      modal.value.kind === 'errands' ||
       modal.value.kind === 'confirm'
     ) {
       closeModal();
@@ -194,7 +212,11 @@ function handleBack(): boolean {
     case 'shop':
     case 'recipes':
     case 'guests':
+    case 'map':
       screen.value = 'hub';
+      return true;
+    case 'outing':
+      leaveOuting();
       return true;
     case 'service':
       void openModal({ kind: 'settings' });

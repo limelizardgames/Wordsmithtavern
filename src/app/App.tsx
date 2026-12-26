@@ -6,6 +6,8 @@ import { MockAdOverlay, MockBanner } from '../ui/overlays/MockAds';
 import { Toasts } from '../ui/overlays/Toasts';
 import { GuestsScreen } from '../ui/screens/GuestsScreen';
 import { HubScreen } from '../ui/screens/HubScreen';
+import { MapScreen } from '../ui/screens/MapScreen';
+import { OutingScreen } from '../ui/screens/OutingScreen';
 import { RecipesScreen } from '../ui/screens/RecipesScreen';
 import { ServiceScreen } from '../ui/screens/ServiceScreen';
 import { ShopScreen } from '../ui/screens/ShopScreen';
@@ -28,6 +30,10 @@ function CurrentScreen() {
       return <ShopScreen />;
     case 'recipes':
       return <RecipesScreen />;
+    case 'map':
+      return <MapScreen />;
+    case 'outing':
+      return <OutingScreen />;
     case 'guests':
       return <GuestsScreen />;
   }

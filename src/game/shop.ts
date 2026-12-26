@@ -1,20 +1,27 @@
+import { hasIngredients, takeFromPantry } from './pantry';
 import { levelFromXp } from './progression';
 import type { SaveData } from './save';
 import type { FurnitureDef, RecipeDef } from './types';
 
-export type PurchaseBlock = 'owned' | 'locked' | 'not-for-sale' | 'funds';
+export type PurchaseBlock = 'owned' | 'locked' | 'not-for-sale' | 'funds' | 'ingredients';
 
 export function recipePurchaseBlock(save: SaveData, recipe: RecipeDef): PurchaseBlock | null {
   if (save.recipes.includes(recipe.id)) return 'owned';
   if (recipe.special || recipe.cost <= 0) return 'not-for-sale';
   if (levelFromXp(save.xp) < recipe.unlockLevel) return 'locked';
+  if (recipe.needs && !hasIngredients(save.pantry, recipe.needs)) return 'ingredients';
   if (save.coins < recipe.cost) return 'funds';
   return null;
 }
 
 export function buyRecipe(save: SaveData, recipe: RecipeDef): SaveData {
   if (recipePurchaseBlock(save, recipe)) return save;
-  return { ...save, coins: save.coins - recipe.cost, recipes: [...save.recipes, recipe.id] };
+  return {
+    ...save,
+    coins: save.coins - recipe.cost,
+    recipes: [...save.recipes, recipe.id],
+    pantry: recipe.needs ? takeFromPantry(save.pantry, recipe.needs) : save.pantry,
+  };
 }
 
 export function furniturePurchaseBlock(save: SaveData, item: FurnitureDef): PurchaseBlock | null {

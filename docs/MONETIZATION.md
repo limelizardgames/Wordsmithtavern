@@ -11,6 +11,8 @@ players who feel ambushed by ads leave. Everything below is built around that.
 | Rewarded          | Closing-time summary                     | Once per night, if the night earned coins                     | The night's coins again         |
 | Rewarded          | Taste Test popup                         | Any time a hint is available                                  | A free hint instead of 15 coins |
 | Rewarded          | Service screen ("Barley hums a tune")    | Guest below 40% patience, once per order, not in Relaxed mode | Patience back up to 75%         |
+| Rewarded          | Outing result                            | Once per outing                                               | The basket's ingredients again  |
+| Rewarded          | Map and place screens                    | Once a day, when the day's outings are used up                | One more outing                 |
 | Rewarded          | Daily tip jar                            | Once a day                                                    | The daily gift doubled          |
 | Interstitial      | Between nights                           | After "Close up for the night", when pacing allows            | —                               |
 | Banner (adaptive) | Hub, decor shop, recipe book, guest book | While on those screens                                        | —                               |

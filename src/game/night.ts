@@ -1,5 +1,6 @@
 import type { GameContent } from '../content';
 import { REVIEWS } from '../content/barley';
+import type { PlaceDef } from './explore';
 import type { Payout } from './economy';
 import { customersPerDay, levelFromXp, targetTier } from './progression';
 import { pick, pickWeighted, shuffle, type Rng } from './rng';
@@ -378,6 +379,7 @@ export interface LevelNews {
   furniture: FurnitureDef[];
   guests: GuestDef[];
   moreGuestsPerNight: boolean;
+  places: PlaceDef[];
 }
 
 /** What reaching `level` opens up, for the level-up celebration. */
@@ -391,6 +393,7 @@ export function levelNews(level: number, content: GameContent): LevelNews {
     ),
     guests: content.guestList.filter((g) => g.unlock.level === level),
     moreGuestsPerNight: level === 4 || level === 8,
+    places: content.placeList.filter((p) => p.level === level),
   };
 }
 

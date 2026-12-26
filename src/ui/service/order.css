@@ -256,3 +256,53 @@
     margin-top: 6px;
   }
 }
+
+/* ── Special wishes, fresh ingredients, kitchen heat ──────────────────── */
+.order-wish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 5px;
+  padding: 2px 8px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b3b8c;
+  background: rgba(107, 59, 140, 0.12);
+}
+
+.order-wish.is-done {
+  color: #2f6a1d;
+  background: rgba(79, 138, 53, 0.2);
+}
+
+.slot.is-fresh:not(.is-filled) {
+  background: rgba(127, 184, 90, 0.18);
+  border-color: var(--green-2);
+}
+
+.slot-fresh {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin: 0 -1px 0 3px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #a8dc84, #6fae4f);
+  border: 2px solid #2f5a22;
+}
+
+/* A bigger finger target than the button looks. */
+.slot-fresh::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+
+.tag-heat {
+  color: #7a2a10;
+  background: linear-gradient(180deg, #ffd9a0, #f7a85c);
+}

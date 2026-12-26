@@ -1,4 +1,5 @@
-export type RewardedPlacement = 'double_night' | 'free_hint' | 'calm_guest' | 'double_gift';
+export type RewardedPlacement =
+  'double_night' | 'free_hint' | 'calm_guest' | 'double_gift' | 'extra_outing' | 'double_haul';
 export type InterstitialPlacement = 'night_closed';
 
 /** One ad network integration (AdMob on devices, a pretend provider in the browser, or none). */

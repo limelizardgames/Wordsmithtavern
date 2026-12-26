@@ -518,7 +518,8 @@
   animation: pop-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
 
-.coach svg {
+.coach svg,
+.coach .barley-photo {
   flex: none;
   width: 32px;
   height: 36px;

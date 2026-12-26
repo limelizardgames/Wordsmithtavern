@@ -21,6 +21,17 @@ type Manifest = {
   fx?: { fire: [number, number]; lamps: [number, number][] };
 };
 
+const placeUrls = import.meta.glob('./places/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+
+/** Painted view of a place outside the tavern. */
+export function placeImage(id: string, thumb = false): string | undefined {
+  return placeUrls[`./places/${id}${thumb ? '-thumb' : ''}.webp`];
+}
+
 const data = manifest as unknown as Manifest;
 
 const urls = import.meta.glob('./renders/*.webp', {

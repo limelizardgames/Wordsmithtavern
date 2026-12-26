@@ -10,6 +10,7 @@ import {
   reshuffle,
   submitWord,
   tickPatience,
+  useFresh,
   type Order,
 } from '../src/game/order';
 import { createRng } from '../src/game/rng';
@@ -156,4 +157,35 @@ it('reshuffle keeps the same letters in a new order', () => {
   const shuffled = reshuffle(order, createRng(5));
   expect(shuffled.letters.slice().sort()).toEqual(order.letters.slice().sort());
   expect(shuffled.letters.join('')).not.toBe(order.letters.join(''));
+});
+
+describe('useFresh', () => {
+  it('takes a letter off the slot, never below three, and only once', () => {
+    let o = useFresh(newOrder(), 2);
+    expect(o.slots[2]).toMatchObject({ min: 3, fresh: true });
+    expect(useFresh(o, 2)).toBe(o);
+    o = useFresh(o, 0);
+    expect(o.slots[0]!.min).toBe(3);
+  });
+
+  it('turns an all-letters slot into one letter fewer', () => {
+    const o = useFresh(newOrder(), 3);
+    expect(o.slots[3]).toMatchObject({ all: false, min: 3 });
+    expect(submitWord(o, 'tea', dict).outcome.kind).toBe('slot');
+  });
+
+  it('leaves filled slots alone', () => {
+    const { order } = play(newOrder(), 'seat');
+    const filled = order.slots.findIndex((s) => s.word);
+    expect(useFresh(order, filled)).toBe(order);
+  });
+});
+
+describe('special wishes', () => {
+  it('are granted by the first word that fits', () => {
+    const wish = { kind: 'ends', letter: 't', coins: 8, done: false } as const;
+    const { order } = play({ ...newOrder(), request: wish }, 'tea');
+    expect(order.request!.done).toBe(false);
+    expect(play(order, 'seat').order.request!.done).toBe(true);
+  });
 });

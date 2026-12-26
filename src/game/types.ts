@@ -28,7 +28,11 @@ export type IngredientId =
   | 'moon'
   | 'bone'
   | 'sock'
-  | 'crown';
+  | 'crown'
+  | 'pumpkin'
+  | 'nut'
+  | 'crystal'
+  | 'kelp';
 
 export interface SlotSpec {
   ingredient: IngredientId;
@@ -56,7 +60,19 @@ export type RecipeIconId =
   | 'grog'
   | 'shake'
   | 'cheese'
-  | 'kebab';
+  | 'kebab'
+  | 'salad'
+  | 'porridge'
+  | 'toastie'
+  | 'soup'
+  | 'noodles'
+  | 'omelette'
+  | 'rockcake'
+  | 'cocoa'
+  | 'wings'
+  | 'dumplings'
+  | 'pancakes'
+  | 'platter';
 
 export interface RecipeDef {
   id: RecipeId;
@@ -72,6 +88,8 @@ export interface RecipeDef {
   unlockLevel: number;
   /** Coins to learn it in the Recipe Book. 0 for starters and story rewards. */
   cost: number;
+  /** Wild recipes: fresh ingredients to hand over from the pantry, on top of the coins. */
+  needs?: Partial<Record<IngredientId, number>>;
   blurb: string;
   starter?: boolean;
   /** Only obtainable as a story or level reward. */

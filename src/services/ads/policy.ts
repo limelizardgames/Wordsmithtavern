@@ -49,5 +49,5 @@ export function noteRewardedWatched(ads: AdsState, now: number): AdsState {
 /** Banners are shown on menu screens only, never over the letter wheel. */
 export function bannerAllowed(ads: AdsState, screen: string): boolean {
   if (ads.removeAds) return false;
-  return screen === 'hub' || screen === 'shop' || screen === 'recipes' || screen === 'guests';
+  return ['hub', 'shop', 'recipes', 'guests', 'map'].includes(screen);
 }

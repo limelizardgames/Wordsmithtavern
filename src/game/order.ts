@@ -1,6 +1,7 @@
 import type { Dictionary } from './dictionary';
 import { canSpell, letterCounts, normalizeWord } from './letters';
 import type { Puzzle } from './puzzle';
+import { requestMet, type SpecialRequest } from './requests';
 import { shuffle, type Rng } from './rng';
 import type { IngredientId, RecipeDef, RecipeId } from './types';
 
@@ -14,6 +15,8 @@ export interface SlotState {
   /** Word the Taste Test hint is steering towards, and how many of its letters are revealed. */
   hint?: string;
   revealed: number;
+  /** Made with a fresh ingredient from the pantry: one letter easier, and it pays extra. */
+  fresh?: boolean;
 }
 
 export interface Order {
@@ -32,6 +35,8 @@ export interface Order {
   calmed: boolean;
   hintsUsed: number;
   complete: boolean;
+  /** The guest's optional special wish. */
+  request?: SpecialRequest;
 }
 
 export type SubmitOutcome =
@@ -42,7 +47,12 @@ export type SubmitOutcome =
   | { kind: 'slot'; slotIndex: number; complete: boolean }
   | { kind: 'bonus' };
 
-export function createOrder(recipe: RecipeDef, puzzle: Puzzle, patienceSeconds: number): Order {
+export function createOrder(
+  recipe: RecipeDef,
+  puzzle: Puzzle,
+  patienceSeconds: number,
+  request?: SpecialRequest,
+): Order {
   return {
     recipeId: recipe.id,
     root: puzzle.root,
@@ -61,6 +71,7 @@ export function createOrder(recipe: RecipeDef, puzzle: Puzzle, patienceSeconds: 
     calmed: false,
     hintsUsed: 0,
     complete: false,
+    request,
   };
 }
 
@@ -90,6 +101,25 @@ export function chooseSlot(order: Order, word: string): number {
   return best;
 }
 
+/** Uses a fresh ingredient: the slot needs one letter fewer (never below the shortest word). */
+export function useFresh(order: Order, slotIndex: number): Order {
+  const slot = order.slots[slotIndex];
+  if (!slot || slot.word || slot.fresh || order.complete) return order;
+  const needed = slot.all ? order.letters.length : slot.min;
+  const next: SlotState = {
+    ...slot,
+    fresh: true,
+    all: false,
+    min: Math.max(MIN_WORD_LENGTH, needed - 1),
+  };
+  return { ...order, slots: order.slots.map((s, i) => (i === slotIndex ? next : s)) };
+}
+
+function withRequest(order: Order): Order {
+  const r = order.request;
+  return r && !r.done && requestMet(r, order) ? { ...order, request: { ...r, done: true } } : order;
+}
+
 export function submitWord(
   order: Order,
   raw: string,
@@ -108,7 +138,7 @@ export function submitWord(
   const slotIndex = chooseSlot(order, word);
   if (slotIndex < 0) {
     return {
-      order: { ...order, found, bonus: [...order.bonus, word] },
+      order: withRequest({ ...order, found, bonus: [...order.bonus, word] }),
       outcome: { kind: 'bonus' },
     };
   }
@@ -121,7 +151,7 @@ export function submitWord(
   });
   const complete = slots.every((s) => s.word);
   return {
-    order: { ...order, found, slots, complete },
+    order: withRequest({ ...order, found, slots, complete }),
     outcome: { kind: 'slot', slotIndex, complete },
   };
 }

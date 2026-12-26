@@ -26,6 +26,12 @@ export function totalBonuses(
   return total;
 }
 
+export function addBonuses(a: Bonuses, b: Partial<Bonuses>): Bonuses {
+  const total = { ...a };
+  for (const key of Object.keys(b) as (keyof Bonuses)[]) total[key] += b[key] ?? 0;
+  return total;
+}
+
 const LABELS: Record<keyof Bonuses, (v: number) => string> = {
   tipPct: (v) => `+${v}% tips`,
   patiencePct: (v) => `+${v}% patience`,

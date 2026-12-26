@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { adHint, buyHint, serve } from '../../app/service';
-import { claimGift, resetProgress, setSetting } from '../../app/actions';
+import { claimGift, collectErrand, resetProgress, setSetting } from '../../app/actions';
 import { bonuses, closeModal, modal, openModal, save, type Modal } from '../../app/state';
 import { BARLEY } from '../../content/barley';
+import { errandDone, errandText } from '../../game/errands';
 import { describeBonuses } from '../../game/bonuses';
 import { DAILY_GIFTS } from '../../game/daily';
 import { hintCost } from '../../game/economy';
@@ -11,6 +12,7 @@ import { ads, openPrivacyOptions } from '../../services/ads';
 import { Barley } from '../art/Barley';
 import { FurnitureThumb } from '../art/FurnitureThumb';
 import { Icon, RecipeIcon, type UiIconName } from '../art/Icons';
+import { placeImage } from '../art/renders';
 import { Portrait } from '../art/Portrait';
 import { Button } from '../components/Button';
 import { CONTENT } from '../../content';
@@ -146,8 +148,8 @@ function CreditsModal() {
           <strong>Uncial Antiqua</strong>, SIL Open Font License.
         </p>
         <p>
-          Built with Preact and Capacitor. The tavern is rendered with Blender from code; all art
-          and sound are generated, not licensed.
+          Built with Preact and Capacitor. The tavern is rendered with Blender from code; the
+          characters and places are AI-generated pictures, and the sound is made by the game itself.
         </p>
         <p class="muted">Barley would like it noted that he did most of the work.</p>
       </div>
@@ -201,6 +203,14 @@ function LevelUpModal({ m }: { m: Extract<Modal, { kind: 'levelUp' }> }) {
             <span>One more guest visits every night</span>
           </div>
         )}
+        {n.places.map((p) => (
+          <div class="unlock-row">
+            <img class="unlock-thumb" src={placeImage(p.id, true)} alt="" />
+            <span>
+              New place to explore: <strong>{p.name}</strong>
+            </span>
+          </div>
+        ))}
         {n.recipes.map((r) => (
           <div class="unlock-row">
             <RecipeIcon id={r.icon} size={30} />
@@ -385,11 +395,51 @@ function ServeEarlyModal() {
   );
 }
 
+function ErrandsModal() {
+  return (
+    <Frame title="Barley’s To-Do List" onClose={closeModal}>
+      <div class="modal-body">
+        <p class="modal-text center muted">
+          “I’d do it myself, but I don’t have hands. Or legs. Or the inclination.”
+        </p>
+        {save.value.errands.list.map((e) => {
+          const done = errandDone(e);
+          return (
+            <div class={`errand ${done ? 'is-done' : ''}`} key={e.id}>
+              <div class="errand-text">
+                <strong>{errandText(e)}</strong>
+                <div class="bar">
+                  <div class="bar-fill" style={{ width: `${(e.progress / e.goal) * 100}%` }} />
+                </div>
+                <span class="muted small">
+                  {e.progress} of {e.goal}
+                </span>
+              </div>
+              <Button
+                size="sm"
+                variant="gold"
+                icon="coin"
+                silent
+                disabled={!done}
+                aria-label={done ? `Collect ${e.coins} coins` : `Worth ${e.coins} coins`}
+                onClick={() => collectErrand(e.id)}
+              >
+                {e.coins}
+              </Button>
+            </div>
+          );
+        })}
+      </div>
+    </Frame>
+  );
+}
+
 const DISMISSABLE = new Set<Modal['kind']>([
   'settings',
   'credits',
   'hint',
   'serveEarly',
+  'errands',
   'confirm',
 ]);
 
@@ -422,6 +472,8 @@ export function ModalHost() {
       return <DailyModal key={m.id} m={m} />;
     case 'hint':
       return <HintModal key={m.id} />;
+    case 'errands':
+      return <ErrandsModal key={m.id} />;
     case 'serveEarly':
       return <ServeEarlyModal key={m.id} />;
     default:

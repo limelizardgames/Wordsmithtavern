@@ -1,8 +1,12 @@
 import { useMemo, useState } from 'preact/hooks';
+import { openMap } from '../../app/outings';
 import { openTavern } from '../../app/service';
 import { level, openModal, renown, save, screen } from '../../app/state';
 import { CONTENT } from '../../content';
 import { BARLEY } from '../../content/barley';
+import { errandDone } from '../../game/errands';
+import { outingsLeft } from '../../game/explore';
+import { nightsUntilTheme, themeForNight } from '../../game/themes';
 import { customersPerDay } from '../../game/progression';
 import { dueChapter, guestProgress, isGuestUnlocked } from '../../game/night';
 import { furniturePurchaseBlock, recipePurchaseBlock } from '../../game/shop';
@@ -67,6 +71,9 @@ export function HubScreen() {
     (f) => furniturePurchaseBlock(s, f) === null,
   ).length;
   const recipeBadge = CONTENT.recipeList.filter((r) => recipePurchaseBlock(s, r) === null).length;
+  const errandBadge = s.errands.list.filter(errandDone).length;
+  const theme = themeForNight(shift?.day ?? s.day);
+  const outings = outingsLeft(s);
   const guests = customersPerDay(level.value, bonuses.value.extraCustomers);
 
   return (
@@ -99,6 +106,21 @@ export function HubScreen() {
             <Icon name="bell" size={20} />
             <span>{tonightTeaser()}</span>
           </div>
+          {theme ? (
+            <div class="hub-board-row hub-theme">
+              <Icon name="sparkle" size={20} />
+              <span>
+                <strong>{theme.name}!</strong> {theme.blurb}
+              </span>
+            </div>
+          ) : (
+            nightsUntilTheme(s.day) === 1 && (
+              <div class="hub-board-row">
+                <Icon name="sparkle" size={20} />
+                <span>Tomorrow: {themeForNight(s.day + 1)?.name}</span>
+              </div>
+            )
+          )}
           <button
             class="hub-board-row hub-advice"
             key={tip}
@@ -112,6 +134,21 @@ export function HubScreen() {
         <Button variant="gold" size="lg" block icon="door" onClick={openTavern}>
           {shift ? `Continue night ${shift.day}` : 'Open for the night'}
         </Button>
+        <div class="hub-row is-two">
+          <Button
+            icon="map"
+            variant="green"
+            disabled={!s.flags.firstNightDone}
+            onClick={() => void openMap()}
+          >
+            Explore
+            {!!s.flags.firstNightDone && outings > 0 && <span class="btn-badge">{outings}</span>}
+          </Button>
+          <Button icon="check" onClick={() => void openModal({ kind: 'errands' })}>
+            Errands
+            {errandBadge > 0 && <span class="btn-badge">{errandBadge}</span>}
+          </Button>
+        </div>
         <div class="hub-row">
           <Button icon="shop" onClick={() => (screen.value = 'shop')}>
             Decor

@@ -1,5 +1,5 @@
 {
-  "_about": "Photo-realistic portrait briefs for every guest and townsfolk look. Keys match PortraitSpec.art (see src/content/index.ts). Each portrait is generated once per mood and cut out; the game shows it in a 100 x 124 box, bottom-aligned, head and shoulders.",
+  "_about": "Photo-realistic portrait briefs for every guest and townsfolk look. Keys match PortraitSpec.art (see src/content/index.ts). Expression sheets were generated with an image model (Seedream, through Magnific) and cut into portraits with slice.py; the game shows it in a 100 x 124 box, bottom-aligned, head and shoulders.",
   "style": "photograph, head-and-shoulders portrait of {subject}, facing the camera, standing in a dim medieval tavern at night, warm candlelight from the left, soft cool moonlight rim light from behind, shallow depth of field, 85mm lens, photorealistic, natural skin texture, highly detailed, {mood}",
   "negative": "cartoon, anime, illustration, painting, drawing, 3d render, cgi, plastic skin, deformed face, asymmetric eyes, extra limbs, extra fingers, text, watermark, logo, frame, border, cropped head, blurry, oversaturated",
   "moods": {

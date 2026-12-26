@@ -953,3 +953,59 @@
     grid-area: spacer;
   }
 }
+
+/* ── Errands, themed nights, wild recipes ─────────────────────────────── */
+.hub-row.is-two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.hub-row.is-two .btn {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.hub-theme {
+  padding: 5px 8px;
+  margin: -2px -4px;
+  border-radius: 10px;
+  background: rgba(107, 59, 140, 0.16);
+}
+
+.errand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(107, 66, 38, 0.1);
+}
+
+.errand.is-done {
+  background: rgba(79, 138, 53, 0.2);
+}
+
+.errand-text {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+
+.recipe-needs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #8a3a1c;
+}
+
+.recipe-needs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.recipe-needs .is-met {
+  color: #2f6a1d;
+}

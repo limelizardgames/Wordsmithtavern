@@ -1,9 +1,10 @@
 import { learnRecipe } from '../../app/actions';
 import { save, screen } from '../../app/state';
 import { CONTENT } from '../../content';
+import { pantryCount } from '../../game/pantry';
 import { recipePurchaseBlock } from '../../game/shop';
-import type { RecipeDef } from '../../game/types';
-import { Icon, IngredientIcon, RecipeIcon } from '../art/Icons';
+import type { IngredientId, RecipeDef } from '../../game/types';
+import { Icon, IngredientIcon, INGREDIENT_NAMES, RecipeIcon } from '../art/Icons';
 import { Button, IconButton } from '../components/Button';
 import { CoinPill } from '../components/Hud';
 import './screens.css';
@@ -36,7 +37,7 @@ function RecipeAction({ recipe }: { recipe: RecipeDef }) {
       size="sm"
       variant="gold"
       icon="coin"
-      disabled={block === 'funds'}
+      disabled={block !== null}
       silent
       onClick={() => learnRecipe(recipe)}
     >
@@ -63,7 +64,8 @@ export function RecipesScreen() {
       <div class="list">
         <p class="list-intro">
           Guests order anything on your menu. Fancier dishes hand you bigger letter sets and pay
-          more. Guests pay extra for their favourites.
+          more. Guests pay extra for their favourites. Wild recipes also need ingredients from your
+          outings.
         </p>
         {CONTENT.recipeList.map((r) => {
           const isKnown = known.includes(r.id);
@@ -84,6 +86,19 @@ export function RecipesScreen() {
                     </span>
                   ))}
                 </div>
+                {r.needs && !isKnown && (
+                  <div class="recipe-needs">
+                    <Icon name="basket" size={16} /> Bring
+                    {(Object.entries(r.needs) as Array<[IngredientId, number]>).map(([id, n]) => {
+                      const have = Math.min(n, pantryCount(save.value.pantry, id));
+                      return (
+                        <span class={have >= n ? 'is-met' : ''} title={INGREDIENT_NAMES[id]}>
+                          <IngredientIcon id={id} size={16} /> {have}/{n}
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
                 <div class="item-tags">
                   <span class="tag">{r.letters} letters</span>
                   <span class="tag tag-gold">

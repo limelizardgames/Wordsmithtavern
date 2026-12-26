@@ -1,5 +1,7 @@
 import { STARTING_COINS } from './economy';
-import type { FurnitureId, FurnitureSlot, GuestId, RecipeId } from './types';
+import type { Errand } from './errands';
+import type { Pantry } from './pantry';
+import type { FurnitureId, FurnitureSlot, GuestId, IngredientId, RecipeId } from './types';
 
 export const SAVE_VERSION = 1;
 
@@ -86,6 +88,28 @@ export interface DailyState {
   streak: number;
 }
 
+/** Trips outside the tavern. */
+export interface ExploreState {
+  /** Tavern day the outings below were used on; a new day means fresh legs. */
+  day: number;
+  used: number;
+  /** The rewarded extra outing has been used today. */
+  extra: boolean;
+  /** Finished outings and best star rating per place. */
+  visits: Record<string, number>;
+  best: Record<string, number>;
+}
+
+/** The Moonstone Door: one riddle per calendar day. */
+export interface DoorState {
+  date: string;
+  guesses: string[];
+  /** Date of the last riddle solved, for the streak. */
+  lastWin: string;
+  streak: number;
+  rewarded: boolean;
+}
+
 export interface SaveData {
   version: number;
   createdAt: number;
@@ -105,6 +129,10 @@ export interface SaveData {
   daily: DailyState;
   ads: AdsState;
   recentRoots: string[];
+  pantry: Pantry;
+  explore: ExploreState;
+  door: DoorState;
+  errands: { nextId: number; list: Errand[] };
   shift?: ShiftState;
 }
 
@@ -153,6 +181,10 @@ export function createNewSave(content: NewGameContent, now = Date.now()): SaveDa
       rewardedWatched: 0,
     },
     recentRoots: [],
+    pantry: {},
+    explore: { day: 0, used: 0, extra: false, visits: {}, best: {} },
+    door: { date: '', guesses: [], lastWin: '', streak: 0, rewarded: false },
+    errands: { nextId: 1, list: [] },
   };
 }
 
@@ -162,6 +194,16 @@ const num = (v: unknown, fallback: number) =>
   typeof v === 'number' && Number.isFinite(v) ? v : fallback;
 const bool = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
 const str = (v: unknown, fallback: string) => (typeof v === 'string' ? v : fallback);
+/** Whole positive counts keyed by id. */
+const counts = (v: unknown): Record<string, number> => {
+  const out: Record<string, number> = {};
+  if (!isObj(v)) return out;
+  for (const [k, n] of Object.entries(v)) {
+    const whole = Math.floor(num(n, 0));
+    if (whole > 0) out[k] = whole;
+  }
+  return out;
+};
 const strArr = (v: unknown, fallback: string[]) =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : fallback;
 
@@ -198,6 +240,9 @@ export function migrateSave(raw: unknown, content: NewGameContent): SaveData {
   const settings = isObj(raw.settings) ? raw.settings : {};
   const daily = isObj(raw.daily) ? raw.daily : {};
   const ads = isObj(raw.ads) ? raw.ads : {};
+  const explore = isObj(raw.explore) ? raw.explore : {};
+  const door = isObj(raw.door) ? raw.door : {};
+  const errands = isObj(raw.errands) ? raw.errands : {};
   const flags: Record<string, boolean> = {};
   if (isObj(raw.flags)) {
     for (const [k, v] of Object.entries(raw.flags)) if (typeof v === 'boolean') flags[k] = v;
@@ -239,6 +284,30 @@ export function migrateSave(raw: unknown, content: NewGameContent): SaveData {
       rewardedWatched: num(ads.rewardedWatched, 0),
     },
     recentRoots: strArr(raw.recentRoots, []).slice(-RECENT_ROOTS_KEPT),
+    pantry: counts(raw.pantry) as Partial<Record<IngredientId, number>>,
+    explore: {
+      day: num(explore.day, 0),
+      used: Math.max(0, Math.floor(num(explore.used, 0))),
+      extra: bool(explore.extra, false),
+      visits: counts(explore.visits),
+      best: counts(explore.best),
+    },
+    door: {
+      date: str(door.date, ''),
+      guesses: strArr(door.guesses, []),
+      lastWin: str(door.lastWin, ''),
+      streak: Math.max(0, Math.floor(num(door.streak, 0))),
+      rewarded: bool(door.rewarded, false),
+    },
+    errands: {
+      nextId: Math.max(1, Math.floor(num(errands.nextId, 1))),
+      list: (Array.isArray(errands.list) ? errands.list : []).filter(
+        (e): e is Errand =>
+          isObj(e) &&
+          typeof e.kind === 'string' &&
+          [e.id, e.goal, e.progress, e.coins].every((n) => Number.isFinite(n)),
+      ),
+    },
   };
 
   const shift = raw.shift;

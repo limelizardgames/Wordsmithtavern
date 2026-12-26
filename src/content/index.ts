@@ -1,7 +1,9 @@
 import type { NewGameContent } from '../game/save';
 import type { FurnitureDef, GuestDef, RecipeDef, TownsfolkDef } from '../game/types';
+import type { PlaceDef } from '../game/explore';
 import { FURNITURE } from './furniture';
 import { GUESTS } from './guests';
+import { PLACES } from './places';
 import { RECIPES } from './recipes';
 import { TOWNSFOLK } from './townsfolk';
 
@@ -14,6 +16,7 @@ export interface GameContent {
   furnitureList: readonly FurnitureDef[];
   guestList: readonly GuestDef[];
   townsfolkList: readonly TownsfolkDef[];
+  placeList: readonly PlaceDef[];
   newGame: NewGameContent;
 }
 
@@ -44,6 +47,7 @@ export function buildContent(
     furnitureList: furniture,
     guestList: guests,
     townsfolkList: townsfolk,
+    placeList: PLACES,
     newGame: {
       starterRecipes: recipes.filter((r) => r.starter).map((r) => r.id),
       defaultFurniture: furniture.filter((f) => f.default).map((f) => ({ id: f.id, slot: f.slot })),

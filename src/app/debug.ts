@@ -1,3 +1,4 @@
+import { outing } from './outings';
 import { service } from './service';
 import { save, screen } from './state';
 
@@ -14,6 +15,9 @@ export function installDebugHook() {
       screen: () => screen.value,
       phase: () => service.value?.phase ?? null,
       order: () => service.value?.order ?? null,
+      outing: () => outing.value,
+      /** The running minigame's own state, for tests that play it. */
+      minigame: () => outing.value?.debug?.() ?? null,
       save: () => save.value,
     },
   });

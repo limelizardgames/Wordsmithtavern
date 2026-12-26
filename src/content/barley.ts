@@ -39,6 +39,10 @@ export const BARLEY = {
     bonus: 'Extra words go in the tip jar. Guests love a show-off.',
     patience:
       'That’s their patience. Serve quickly for bigger tips. Don’t worry, nobody storms out.',
+    heat: 'The kitchen’s heating up! Every word in a row without a miss means a bigger tip.',
+    request: 'This one has a special wish. Grant it for extra coins, or don’t. No hard feelings.',
+    fresh:
+      'We have that in the pantry! Tap the basket on an ingredient to use a fresh one: one letter fewer, better pay.',
     stuck: 'Stuck? Shuffle the letters, or use a Taste Test to reveal a letter.',
   },
 

@@ -331,6 +331,372 @@
   },
   "barley:sad": {
    "file": "barley-portrait-sad.webp"
+  },
+  "guest:barnaby:neutral": {
+   "file": "guest-barnaby-neutral.webp"
+  },
+  "guest:barnaby:happy": {
+   "file": "guest-barnaby-happy.webp"
+  },
+  "guest:barnaby:grumpy": {
+   "file": "guest-barnaby-grumpy.webp"
+  },
+  "guest:barnaby:surprised": {
+   "file": "guest-barnaby-surprised.webp"
+  },
+  "guest:barnaby:sad": {
+   "file": "guest-barnaby-sad.webp"
+  },
+  "guest:fizzlewick:neutral": {
+   "file": "guest-fizzlewick-neutral.webp"
+  },
+  "guest:fizzlewick:happy": {
+   "file": "guest-fizzlewick-happy.webp"
+  },
+  "guest:fizzlewick:grumpy": {
+   "file": "guest-fizzlewick-grumpy.webp"
+  },
+  "guest:fizzlewick:surprised": {
+   "file": "guest-fizzlewick-surprised.webp"
+  },
+  "guest:fizzlewick:sad": {
+   "file": "guest-fizzlewick-sad.webp"
+  },
+  "guest:grizelda:neutral": {
+   "file": "guest-grizelda-neutral.webp"
+  },
+  "guest:grizelda:happy": {
+   "file": "guest-grizelda-happy.webp"
+  },
+  "guest:grizelda:grumpy": {
+   "file": "guest-grizelda-grumpy.webp"
+  },
+  "guest:grizelda:surprised": {
+   "file": "guest-grizelda-surprised.webp"
+  },
+  "guest:grizelda:sad": {
+   "file": "guest-grizelda-sad.webp"
+  },
+  "guest:pip:neutral": {
+   "file": "guest-pip-neutral.webp"
+  },
+  "guest:pip:happy": {
+   "file": "guest-pip-happy.webp"
+  },
+  "guest:pip:grumpy": {
+   "file": "guest-pip-grumpy.webp"
+  },
+  "guest:pip:surprised": {
+   "file": "guest-pip-surprised.webp"
+  },
+  "guest:pip:sad": {
+   "file": "guest-pip-sad.webp"
+  },
+  "guest:reginald:neutral": {
+   "file": "guest-reginald-neutral.webp"
+  },
+  "guest:reginald:happy": {
+   "file": "guest-reginald-happy.webp"
+  },
+  "guest:reginald:grumpy": {
+   "file": "guest-reginald-grumpy.webp"
+  },
+  "guest:reginald:surprised": {
+   "file": "guest-reginald-surprised.webp"
+  },
+  "guest:reginald:sad": {
+   "file": "guest-reginald-sad.webp"
+  },
+  "guest:oakley:neutral": {
+   "file": "guest-oakley-neutral.webp"
+  },
+  "guest:oakley:happy": {
+   "file": "guest-oakley-happy.webp"
+  },
+  "guest:oakley:grumpy": {
+   "file": "guest-oakley-grumpy.webp"
+  },
+  "guest:oakley:surprised": {
+   "file": "guest-oakley-surprised.webp"
+  },
+  "guest:oakley:sad": {
+   "file": "guest-oakley-sad.webp"
+  },
+  "guest:mortimer:neutral": {
+   "file": "guest-mortimer-neutral.webp"
+  },
+  "guest:mortimer:happy": {
+   "file": "guest-mortimer-happy.webp"
+  },
+  "guest:mortimer:grumpy": {
+   "file": "guest-mortimer-grumpy.webp"
+  },
+  "guest:mortimer:surprised": {
+   "file": "guest-mortimer-surprised.webp"
+  },
+  "guest:mortimer:sad": {
+   "file": "guest-mortimer-sad.webp"
+  },
+  "guest:zephyrine:neutral": {
+   "file": "guest-zephyrine-neutral.webp"
+  },
+  "guest:zephyrine:happy": {
+   "file": "guest-zephyrine-happy.webp"
+  },
+  "guest:zephyrine:grumpy": {
+   "file": "guest-zephyrine-grumpy.webp"
+  },
+  "guest:zephyrine:surprised": {
+   "file": "guest-zephyrine-surprised.webp"
+  },
+  "guest:zephyrine:sad": {
+   "file": "guest-zephyrine-sad.webp"
+  },
+  "guest:brinebottom:neutral": {
+   "file": "guest-brinebottom-neutral.webp"
+  },
+  "guest:brinebottom:happy": {
+   "file": "guest-brinebottom-happy.webp"
+  },
+  "guest:brinebottom:grumpy": {
+   "file": "guest-brinebottom-grumpy.webp"
+  },
+  "guest:brinebottom:surprised": {
+   "file": "guest-brinebottom-surprised.webp"
+  },
+  "guest:brinebottom:sad": {
+   "file": "guest-brinebottom-sad.webp"
+  },
+  "guest:ledgerly:neutral": {
+   "file": "guest-ledgerly-neutral.webp"
+  },
+  "guest:ledgerly:happy": {
+   "file": "guest-ledgerly-happy.webp"
+  },
+  "guest:ledgerly:grumpy": {
+   "file": "guest-ledgerly-grumpy.webp"
+  },
+  "guest:ledgerly:surprised": {
+   "file": "guest-ledgerly-surprised.webp"
+  },
+  "guest:ledgerly:sad": {
+   "file": "guest-ledgerly-sad.webp"
+  },
+  "guest:ember:neutral": {
+   "file": "guest-ember-neutral.webp"
+  },
+  "guest:ember:happy": {
+   "file": "guest-ember-happy.webp"
+  },
+  "guest:ember:grumpy": {
+   "file": "guest-ember-grumpy.webp"
+  },
+  "guest:ember:surprised": {
+   "file": "guest-ember-surprised.webp"
+  },
+  "guest:ember:sad": {
+   "file": "guest-ember-sad.webp"
+  },
+  "host:woods:neutral": {
+   "file": "host-woods-neutral.webp"
+  },
+  "host:lake:neutral": {
+   "file": "host-lake-neutral.webp"
+  },
+  "host:market:neutral": {
+   "file": "host-market-neutral.webp"
+  },
+  "host:mine:neutral": {
+   "file": "host-mine-neutral.webp"
+  },
+  "host:ruins:neutral": {
+   "file": "host-ruins-neutral.webp"
+  },
+  "townsfolk:farmer:0:neutral": {
+   "file": "townsfolk-farmer-0-neutral.webp"
+  },
+  "townsfolk:farmer:0:happy": {
+   "file": "townsfolk-farmer-0-happy.webp"
+  },
+  "townsfolk:farmer:0:grumpy": {
+   "file": "townsfolk-farmer-0-grumpy.webp"
+  },
+  "townsfolk:farmer:1:neutral": {
+   "file": "townsfolk-farmer-1-neutral.webp"
+  },
+  "townsfolk:farmer:1:happy": {
+   "file": "townsfolk-farmer-1-happy.webp"
+  },
+  "townsfolk:farmer:1:grumpy": {
+   "file": "townsfolk-farmer-1-grumpy.webp"
+  },
+  "townsfolk:farmer:2:neutral": {
+   "file": "townsfolk-farmer-2-neutral.webp"
+  },
+  "townsfolk:farmer:2:happy": {
+   "file": "townsfolk-farmer-2-happy.webp"
+  },
+  "townsfolk:farmer:2:grumpy": {
+   "file": "townsfolk-farmer-2-grumpy.webp"
+  },
+  "townsfolk:guard:0:neutral": {
+   "file": "townsfolk-guard-0-neutral.webp"
+  },
+  "townsfolk:guard:0:happy": {
+   "file": "townsfolk-guard-0-happy.webp"
+  },
+  "townsfolk:guard:0:grumpy": {
+   "file": "townsfolk-guard-0-grumpy.webp"
+  },
+  "townsfolk:guard:1:neutral": {
+   "file": "townsfolk-guard-1-neutral.webp"
+  },
+  "townsfolk:guard:1:happy": {
+   "file": "townsfolk-guard-1-happy.webp"
+  },
+  "townsfolk:guard:1:grumpy": {
+   "file": "townsfolk-guard-1-grumpy.webp"
+  },
+  "townsfolk:guard:2:neutral": {
+   "file": "townsfolk-guard-2-neutral.webp"
+  },
+  "townsfolk:guard:2:happy": {
+   "file": "townsfolk-guard-2-happy.webp"
+  },
+  "townsfolk:guard:2:grumpy": {
+   "file": "townsfolk-guard-2-grumpy.webp"
+  },
+  "townsfolk:merchant:0:neutral": {
+   "file": "townsfolk-merchant-0-neutral.webp"
+  },
+  "townsfolk:merchant:0:happy": {
+   "file": "townsfolk-merchant-0-happy.webp"
+  },
+  "townsfolk:merchant:0:grumpy": {
+   "file": "townsfolk-merchant-0-grumpy.webp"
+  },
+  "townsfolk:merchant:1:neutral": {
+   "file": "townsfolk-merchant-1-neutral.webp"
+  },
+  "townsfolk:merchant:1:happy": {
+   "file": "townsfolk-merchant-1-happy.webp"
+  },
+  "townsfolk:merchant:1:grumpy": {
+   "file": "townsfolk-merchant-1-grumpy.webp"
+  },
+  "townsfolk:apprentice:0:neutral": {
+   "file": "townsfolk-apprentice-0-neutral.webp"
+  },
+  "townsfolk:apprentice:0:happy": {
+   "file": "townsfolk-apprentice-0-happy.webp"
+  },
+  "townsfolk:apprentice:0:grumpy": {
+   "file": "townsfolk-apprentice-0-grumpy.webp"
+  },
+  "townsfolk:apprentice:1:neutral": {
+   "file": "townsfolk-apprentice-1-neutral.webp"
+  },
+  "townsfolk:apprentice:1:happy": {
+   "file": "townsfolk-apprentice-1-happy.webp"
+  },
+  "townsfolk:apprentice:1:grumpy": {
+   "file": "townsfolk-apprentice-1-grumpy.webp"
+  },
+  "townsfolk:mercenary:0:neutral": {
+   "file": "townsfolk-mercenary-0-neutral.webp"
+  },
+  "townsfolk:mercenary:0:happy": {
+   "file": "townsfolk-mercenary-0-happy.webp"
+  },
+  "townsfolk:mercenary:0:grumpy": {
+   "file": "townsfolk-mercenary-0-grumpy.webp"
+  },
+  "townsfolk:mercenary:1:neutral": {
+   "file": "townsfolk-mercenary-1-neutral.webp"
+  },
+  "townsfolk:mercenary:1:happy": {
+   "file": "townsfolk-mercenary-1-happy.webp"
+  },
+  "townsfolk:mercenary:1:grumpy": {
+   "file": "townsfolk-mercenary-1-grumpy.webp"
+  },
+  "townsfolk:ranger:0:neutral": {
+   "file": "townsfolk-ranger-0-neutral.webp"
+  },
+  "townsfolk:ranger:0:happy": {
+   "file": "townsfolk-ranger-0-happy.webp"
+  },
+  "townsfolk:ranger:0:grumpy": {
+   "file": "townsfolk-ranger-0-grumpy.webp"
+  },
+  "townsfolk:ranger:1:neutral": {
+   "file": "townsfolk-ranger-1-neutral.webp"
+  },
+  "townsfolk:ranger:1:grumpy": {
+   "file": "townsfolk-ranger-1-grumpy.webp"
+  },
+  "townsfolk:squire:0:neutral": {
+   "file": "townsfolk-squire-0-neutral.webp"
+  },
+  "townsfolk:squire:0:happy": {
+   "file": "townsfolk-squire-0-happy.webp"
+  },
+  "townsfolk:squire:0:grumpy": {
+   "file": "townsfolk-squire-0-grumpy.webp"
+  },
+  "townsfolk:monk:0:neutral": {
+   "file": "townsfolk-monk-0-neutral.webp"
+  },
+  "townsfolk:monk:0:happy": {
+   "file": "townsfolk-monk-0-happy.webp"
+  },
+  "townsfolk:monk:0:grumpy": {
+   "file": "townsfolk-monk-0-grumpy.webp"
+  },
+  "townsfolk:monk:1:neutral": {
+   "file": "townsfolk-monk-1-neutral.webp"
+  },
+  "townsfolk:monk:1:happy": {
+   "file": "townsfolk-monk-1-happy.webp"
+  },
+  "townsfolk:monk:1:grumpy": {
+   "file": "townsfolk-monk-1-grumpy.webp"
+  },
+  "townsfolk:miner:0:neutral": {
+   "file": "townsfolk-miner-0-neutral.webp"
+  },
+  "townsfolk:miner:0:happy": {
+   "file": "townsfolk-miner-0-happy.webp"
+  },
+  "townsfolk:miner:0:grumpy": {
+   "file": "townsfolk-miner-0-grumpy.webp"
+  },
+  "townsfolk:miner:1:neutral": {
+   "file": "townsfolk-miner-1-neutral.webp"
+  },
+  "townsfolk:miner:1:happy": {
+   "file": "townsfolk-miner-1-happy.webp"
+  },
+  "townsfolk:miner:1:grumpy": {
+   "file": "townsfolk-miner-1-grumpy.webp"
+  },
+  "townsfolk:granny:0:neutral": {
+   "file": "townsfolk-granny-0-neutral.webp"
+  },
+  "townsfolk:granny:0:happy": {
+   "file": "townsfolk-granny-0-happy.webp"
+  },
+  "townsfolk:granny:0:grumpy": {
+   "file": "townsfolk-granny-0-grumpy.webp"
+  },
+  "townsfolk:tourist:0:neutral": {
+   "file": "townsfolk-tourist-0-neutral.webp"
+  },
+  "townsfolk:tourist:0:happy": {
+   "file": "townsfolk-tourist-0-happy.webp"
+  },
+  "townsfolk:tourist:0:grumpy": {
+   "file": "townsfolk-tourist-0-grumpy.webp"
   }
  },
  "fx": {

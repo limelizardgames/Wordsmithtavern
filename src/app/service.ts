@@ -24,8 +24,14 @@ import {
   reshuffle,
   submitWord,
   tickPatience,
+  useFresh,
   type Order,
 } from '../game/order';
+import { heatMiss, heatTipPct, heatUp } from '../game/heat';
+import { LONG_WORD } from '../game/errands';
+import { pantryCount, spendIngredient } from '../game/pantry';
+import { levelFromXp } from '../game/progression';
+import { makeRequest, REQUEST_CHANCE, REQUEST_LEVEL } from '../game/requests';
 import { generatePuzzle } from '../game/puzzle';
 import { createRng, pick, randomSeed } from '../game/rng';
 import type { CustomerPlan, ShiftState } from '../game/save';
@@ -46,6 +52,7 @@ import {
   dialogue,
   dictionary,
   modal,
+  noteErrand,
   openModal,
   playDialogue,
   save,
@@ -91,6 +98,8 @@ export const selection = signal<number[]>([]);
 export const feedback = signal<Feedback | null>(null);
 export const barleySays = signal<string | null>(null);
 export const coach = signal<CoachTip | null>(null);
+/** Kitchen heat: words in a row without a miss tonight. */
+export const heat = signal(0);
 export const filledFlash = signal<{ slot: number; id: number } | null>(null);
 export const pendingLevelUps = signal<LevelNews[]>([]);
 /** Snapshot of the night just finished, for the summary screen. */
@@ -162,6 +171,7 @@ export function openTavern() {
     const plan = planNight(save.value, CONTENT, bonuses.value, rng);
     updateSave((s) => startShift(s, plan));
     pendingLevelUps.value = [];
+    heat.value = 0;
   }
   finishedShift.value = null;
   screen.value = 'service';
@@ -192,6 +202,9 @@ async function beginCustomer() {
     recipe,
     puzzle,
     effectivePatience(recipe, who.guest?.patienceMult ?? 1, bonuses.value),
+    !chapter && levelFromXp(save.value.xp) >= REQUEST_LEVEL && rng() < REQUEST_CHANCE
+      ? makeRequest(puzzle.familiar, puzzle.letters, recipe.slots.length, recipe.price, rng)
+      : undefined,
   );
 
   misses = 0;
@@ -237,6 +250,9 @@ async function beginCustomer() {
 
   coachOnce('forge', BARLEY.tips.forge, 'wheel');
   if (recipe.slots.some((sl) => sl.all)) coachOnce('allLetters', BARLEY.tips.allLetters, 'order');
+  if (order.request) coachOnce('request', BARLEY.tips.request, 'order');
+  if (recipe.slots.some((sl) => pantryCount(save.value.pantry, sl.ingredient) > 0))
+    coachOnce('fresh', BARLEY.tips.fresh, 'order');
 }
 
 function finishService() {
@@ -249,6 +265,33 @@ function finishService() {
 // ── Cooking ───────────────────────────────────────────────────────────────
 function show(kind: Feedback['kind'], text: string) {
   feedback.value = { id: ++feedbackIds, kind, text };
+}
+
+/** Everything an accepted word does besides filling a slot: heat, errands and special wishes. */
+function goodWord(word: string, before: Order, after: Order) {
+  heat.value = heatUp(heat.value);
+  noteErrand('words');
+  noteErrand('heat', heat.value);
+  if (word.length >= LONG_WORD) noteErrand('long');
+  if (heat.value === 3) coachOnce('heat', BARLEY.tips.heat, 'order');
+  if (after.request?.done && !before.request?.done) {
+    say('Ooh, you remembered! My favourite.', 'happy');
+    setTimeout(() => audio.play('hint'), 250);
+  }
+}
+
+/** Swaps a fresh ingredient from the pantry into a slot: one letter fewer to find. */
+export function addFresh(slotIndex: number) {
+  const s = service.value;
+  const slot = s?.order.slots[slotIndex];
+  if (!s || !slot || s.phase !== 'cooking' || slot.fresh || slot.word) return;
+  if (pantryCount(save.value.pantry, slot.ingredient) === 0) return;
+  updateSave((sv) => spendIngredient(sv, slot.ingredient));
+  patch((x) => ({ ...x, order: useFresh(x.order, slotIndex) }));
+  if (coach.value?.id === 'fresh') coach.value = null;
+  noteErrand('fresh');
+  audio.play('buy');
+  haptics.tap();
 }
 
 export function submit(word: string) {
@@ -266,6 +309,7 @@ export function submit(word: string) {
       return;
     case 'not-letters':
     case 'unknown':
+      heat.value = heatMiss(heat.value);
       show('bad', pick(rng, BARLEY.invalid));
       audio.play('bad');
       haptics.error();
@@ -278,6 +322,8 @@ export function submit(word: string) {
       return;
     case 'bonus':
       patch((x) => ({ ...x, order }));
+      goodWord(word, s.order, order);
+      noteErrand('bonus');
       show('bonus', `+${1 + bonuses.value.bonusWordCoins} tip · ${pick(rng, BARLEY.bonus)}`);
       audio.play('bonus');
       haptics.tap();
@@ -285,6 +331,7 @@ export function submit(word: string) {
       return;
     case 'slot': {
       patch((x) => ({ ...x, order }));
+      goodWord(word, s.order, order);
       show('good', word.toUpperCase());
       filledFlash.value = { slot: outcome.slotIndex, id: feedbackIds };
       audio.play('word');
@@ -313,6 +360,7 @@ export async function serve() {
     tipMult: s.who.guest?.tipMult ?? 1,
     isFavorite: s.isFavorite,
     relaxed: save.value.settings.relaxed,
+    heatPct: heatTipPct(heat.value),
   });
   const xpBefore = save.value.xp;
   const out = serveOrder(
@@ -330,6 +378,9 @@ export async function serve() {
   const levels = applyLevelUps(out.save, xpBefore, CONTENT);
   save.value = levels.save;
   if (levels.news.length) pendingLevelUps.value = [...pendingLevelUps.value, ...levels.news];
+  if (payout.complete) noteErrand('orders');
+  if (payout.stars === 5) noteErrand('fiveStar');
+  if (payout.request > 0) noteErrand('requests');
   void flushSave();
 
   const mood: Mood = payout.complete ? (payout.stars >= 4 ? 'happy' : 'neutral') : 'grumpy';

@@ -27,6 +27,9 @@ Open for the night ──► guests arrive one by one ──► forge words to f
  spend coins on recipes & decor ◄── closing-time summary (coins, reviews, renown, level-ups)
 ```
 
+Between nights you can wander **outside the tavern** for ingredients, and Barley keeps a list of
+**errands** (see below).
+
 A night lasts about five minutes: three guests at first, four from renown 4, five from renown 8
 (up to six with furniture bonuses). The app saves after every order, so closing it mid-night loses
 nothing; the hub then offers to continue the night.
@@ -71,6 +74,48 @@ Costs 15 coins (minimum 5 with furniture discounts), or is free for a rewarded a
 reveals one more letter of a real familiar word for the most demanding open slot, preferring the
 most common word of exactly the needed length. The final letter is never revealed.
 
+### Kitchen heat, special wishes and fresh ingredients
+
+- **Kitchen heat** counts accepted words in a row across the night (up to 10). Each step adds 5% to
+  the tip. A miss halves it; it never goes out in one go.
+- From renown 2, 45% of ordinary orders come with a **special wish** ("a word ending in T", "two
+  words in the tip jar"). Letter wishes always have at least three familiar words that grant them.
+  Granting one pays 40% of the price extra (at least 6 coins); ignoring it costs nothing.
+- **Fresh ingredients** from the pantry can be used on a matching slot: it needs one letter fewer
+  (never below three, and a signature slot no longer needs every letter) and pays 20% extra.
+
+### Themed nights
+
+Every third night from night four has a theme, in this order: Bard Night (+2 coins per bonus word),
+Payday (+50% tips), Full Moon (+50% renown), Rainy Night (+50% patience), Harvest Feast (+25%
+prices), Open House (one more guest). The hub announces them the night before.
+
+### Errands
+
+Three small goals at a time ("Forge 20 words", "Go on 2 outings"), paid in coins from the hub and
+replaced as soon as they're collected. They never expire.
+
+## Exploring Quillhaven
+
+Two outings a day (three from renown 4), where a "day" is a tavern night, plus one more for a
+rewarded ad. Every place has a host with a welcome; all but the Door's owl also have three short
+tales, one for every second visit. The basket always brings something home: 1, 2, 4 or 6
+ingredients for 0 to 3 stars, plus coins and a little renown. Relaxed mode takes the clock off
+every minigame.
+
+| Place              | Unlock   | Host                          | Minigame                                                          | Three stars       |
+| ------------------ | -------- | ----------------------------- | ----------------------------------------------------------------- | ----------------- |
+| Whispering Woods   | Renown 1 | Nan Burrowell, badger forager | **Forage:** a 7 × 8 word search with six words, 100 s             | all six words     |
+| Mirror Lake        | Renown 2 | Old Sedge, otter angler       | **Letter Fishing:** tap swimming letters in order, 75 s           | four words landed |
+| The Moonstone Door | Renown 2 | Professor Hush, owl scholar   | **Moon Riddle:** a five-letter word in six tries, with moon clues | —                 |
+| Market Square      | Renown 3 | Russet Quickpurse, fox trader | **Covered Crates:** match eight pairs, no clock                   | 8 misses or fewer |
+| Mount Grumble Mine | Renown 4 | Foreman Digby, mole miner     | **Rockfall:** spell words to clear rocks as they pile up, 90 s    | 40 points         |
+
+The **Moonstone Door** is the daily puzzle. The word is worked out from the calendar date and the word
+list, so every player gets the same one without a server. It doesn't use up an outing. Solving it
+pays 20 coins, 8 more per unused try and 5 per day of the streak (up to 7), plus three rare
+ingredients.
+
 ## Economy
 
 | Source                    | Amount                                                                                      |
@@ -83,7 +128,7 @@ most common word of exactly the needed length. The final letter is never reveale
 | Daily tip jar             | 25, 35, 45, 60, 75, 90, 120 coins over a 7-day streak (doubled with a rewarded ad)          |
 | Rewarded "double tonight" | the night's coins again                                                                     |
 
-Sinks: recipes (70–1200), furniture (50–1100), Taste Tests (15).
+Sinks: recipes (40–1200, and ingredients for the wild ones), furniture (50–1100), Taste Tests (15).
 
 ## Progression
 
@@ -99,26 +144,40 @@ stories go first. Remaining stools are filled by returning regulars (for banter)
 
 ### Recipes
 
-| Recipe              | Tier | Letters | Ingredient slots                                     | Price | Patience | Unlock       | Cost    |
-| ------------------- | ---- | ------- | ---------------------------------------------------- | ----- | -------- | ------------ | ------- |
-| Frothy Ale          | 1    | 5       | hops 3+, grain 3+, honey 4+                          | 12    | 90s      | Renown 1     | starter |
-| Hearty Stew         | 1    | 5       | carrot 3+, potato 3+, meat 4+                        | 14    | 95s      | Renown 1     | starter |
-| Barkroot Tea        | 1    | 5       | herb 3+, herb 3+, honey 3+, milk 3+                  | 15    | 100s     | Renown 2     | 70      |
-| Buttered Bread      | 1    | 5       | grain 3+, herb 3+, butter (all)                      | 17    | 100s     | Renown 2     | 90      |
-| Mushroom Pie        | 2    | 6       | mushroom 3+, butter 4+, grain 4+, herb 5+            | 24    | 120s     | Renown 3     | 180     |
-| Stinky Cheese Board | 2    | 6       | cheese 3+, apple 3+, grain 4+, cheese 5+             | 24    | 120s     | Renown 3     | 200     |
-| Honey Mead          | 2    | 6       | honey 4+, berry 4+, magic (all)                      | 27    | 125s     | Renown 3     | 220     |
-| Fisherman's Chowder | 2    | 6       | fish 3+, potato 4+, milk 4+, onion 5+                | 26    | 125s     | Renown 4     | 260     |
-| Goblin Goulash      | 2    | 6       | sock 3+, mushroom 3+, meat 4+, onion 4+, pepper 5+   | 29    | 135s     | Renown 4     | 280     |
-| Sea-Salt Grog       | 2    | 6       | salt 3+, apple 4+, hops 4+, magic (all)              | 30    | 130s     | Renown 5     | 320     |
-| Knightly Kebabs     | 2    | 6       | meat 3+, onion 4+, pepper 4+, fire 5+                | 34    | 130s     | story reward | —       |
-| Roast Boar          | 3    | 7       | meat 4+, apple 4+, herb 5+, fire 6+                  | 38    | 150s     | Renown 5     | 420     |
-| Calcium Shake       | 3    | 7       | milk 3+, bone 4+, berry 5+, moon 6+                  | 36    | 150s     | Renown 5     | 400     |
-| Wizard's Fizz       | 3    | 7       | berry 3+, honey 4+, magic 5+, moon (all)             | 42    | 155s     | Renown 6     | 480     |
-| Dwarven Stout       | 3    | 7       | hops 4+, grain 4+, grain 5+, fire (all)              | 44    | 160s     | Renown 7     | 520     |
-| Dragon Pepper Chili | 4    | 7       | pepper 4+, meat 5+, onion 5+, fire (all)             | 55    | 170s     | Renown 8     | 800     |
-| Moonberry Tart      | 4    | 8       | berry 4+, butter 4+, egg 5+, moon 6+, magic (all)    | 62    | 190s     | Renown 9     | 950     |
-| Royal Feast Pie     | 4    | 8       | meat 4+, mushroom 5+, egg 5+, butter 6+, crown (all) | 75    | 200s     | Renown 10    | 1200    |
+Ingredients after the cost come out of the pantry.
+
+| Recipe                      | Tier | Letters | Ingredient slots                                     | Price | Patience | Unlock       | Cost                            |
+| --------------------------- | ---- | ------- | ---------------------------------------------------- | ----- | -------- | ------------ | ------------------------------- |
+| Frothy Ale                  | 1    | 5       | hops 3+, grain 3+, honey 4+                          | 12    | 90s      | Renown 1     | starter                         |
+| Hearty Stew                 | 1    | 5       | carrot 3+, potato 3+, meat 4+                        | 14    | 95s      | Renown 1     | starter                         |
+| Barkroot Tea                | 1    | 5       | herb 3+, herb 3+, honey 3+, milk 3+                  | 15    | 100s     | Renown 2     | 70                              |
+| Buttered Bread              | 1    | 5       | grain 3+, herb 3+, butter (all)                      | 17    | 100s     | Renown 2     | 90                              |
+| Acorn Porridge              | 1    | 5       | nut 3+, milk 3+, honey 4+                            | 14    | 95s      | Renown 2     | 60                              |
+| Forager’s Salad             | 1    | 5       | herb 3+, nut 3+, berry 4+, herb 3+                   | 20    | 105s     | Renown 2     | 40 + 2 herb, 2 nut              |
+| Heroic Cheese Toastie       | 1    | 5       | grain 3+, cheese 4+, butter 4+                       | 19    | 100s     | Renown 3     | 120                             |
+| Mushroom Pie                | 2    | 6       | mushroom 3+, butter 4+, grain 4+, herb 5+            | 24    | 120s     | Renown 3     | 180                             |
+| Stinky Cheese Board         | 2    | 6       | cheese 3+, apple 3+, grain 4+, cheese 5+             | 24    | 120s     | Renown 3     | 200                             |
+| Honey Mead                  | 2    | 6       | honey 4+, berry 4+, magic (all)                      | 27    | 125s     | Renown 3     | 220                             |
+| Fisherman's Chowder         | 2    | 6       | fish 3+, potato 4+, milk 4+, onion 5+                | 26    | 125s     | Renown 4     | 260                             |
+| Goblin Goulash              | 2    | 6       | sock 3+, mushroom 3+, meat 4+, onion 4+, pepper 5+   | 29    | 135s     | Renown 4     | 280                             |
+| Sea-Salt Grog               | 2    | 6       | salt 3+, apple 4+, hops 4+, magic (all)              | 30    | 130s     | Renown 5     | 320                             |
+| Knightly Kebabs             | 2    | 6       | meat 3+, onion 4+, pepper 4+, fire 5+                | 34    | 130s     | story reward | —                               |
+| Kelp Noodles                | 2    | 6       | kelp 3+, fish 4+, salt 4+, pepper 4+                 | 30    | 130s     | Renown 3     | 90 + 3 kelp, 2 fish             |
+| Roast Pumpkin Soup          | 2    | 6       | pumpkin 3+, onion 4+, milk 4+, herb 5+               | 28    | 130s     | Renown 4     | 240                             |
+| Suspiciously Large Omelette | 2    | 6       | egg 3+, cheese 4+, mushroom 4+, egg 5+               | 31    | 135s     | Renown 5     | 300                             |
+| Roast Boar                  | 3    | 7       | meat 4+, apple 4+, herb 5+, fire 6+                  | 38    | 150s     | Renown 5     | 420                             |
+| Calcium Shake               | 3    | 7       | milk 3+, bone 4+, berry 5+, moon 6+                  | 36    | 150s     | Renown 5     | 400                             |
+| Wizard's Fizz               | 3    | 7       | berry 3+, honey 4+, magic 5+, moon (all)             | 42    | 155s     | Renown 6     | 480                             |
+| Dwarven Stout               | 3    | 7       | hops 4+, grain 4+, grain 5+, fire (all)              | 44    | 160s     | Renown 7     | 520                             |
+| Miner’s Rock Cake           | 3    | 7       | grain 4+, nut 4+, honey 5+, crystal 6+               | 43    | 155s     | Renown 5     | 160 + 3 crystal, 2 nut          |
+| Starlight Cocoa             | 3    | 7       | milk 3+, honey 4+, nut 4+, moon (all)                | 48    | 160s     | Renown 6     | 200 + 3 moon, 1 magic           |
+| Griffin Wings               | 3    | 7       | pepper 4+, meat 4+, salt 5+, fire 6+                 | 46    | 155s     | Renown 7     | 500                             |
+| Dwarven Dumplings           | 3    | 7       | potato 4+, onion 4+, meat 5+, butter 6+              | 47    | 160s     | Renown 8     | 560                             |
+| Dragon Pepper Chili         | 4    | 7       | pepper 4+, meat 5+, onion 5+, fire (all)             | 55    | 170s     | Renown 8     | 800                             |
+| Moonberry Tart              | 4    | 8       | berry 4+, butter 4+, egg 5+, moon 6+, magic (all)    | 62    | 190s     | Renown 9     | 950                             |
+| Royal Feast Pie             | 4    | 8       | meat 4+, mushroom 5+, egg 5+, butter 6+, crown (all) | 75    | 200s     | Renown 10    | 1200                            |
+| Phoenix Pancakes            | 4    | 7       | egg 4+, butter 5+, honey 5+, fire (all)              | 58    | 175s     | Renown 9     | 860                             |
+| Leviathan Platter           | 4    | 8       | fish 4+, kelp 5+, salt 5+, crystal 6+, crown (all)   | 82    | 205s     | Renown 11    | 700 + 6 kelp, 6 fish, 4 crystal |
 
 ### Furniture
 
@@ -244,8 +303,7 @@ Barley points at the shop, recipe book and guest book.
 
 ## Ideas for later
 
-- A daily puzzle shared by all players, with a streak.
 - Seasonal events (a harvest festival menu, a spooky night with Mortimer).
-- Guest requests with twists: "a word with a Z", "nothing with an E".
+- More places to explore, and more tales from the hosts.
 - Remove-ads purchase (the save already carries a `removeAds` flag the ad service respects).
 - Localised word lists and content.

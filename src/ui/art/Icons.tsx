@@ -330,6 +330,53 @@ const UI: Record<string, JSX.Element> = {
       {...S}
     />
   ),
+  map: (
+    <g>
+      <path d="M3 6 L9 3.5 L15 6 L21 3.5 V18 L15 20.5 L9 18 L3 20.5 Z" fill="#eed9a8" {...S} />
+      <path d="M9 3.5 V18 M15 6 V20.5" stroke="#b8925a" stroke-width="1.3" />
+      <path
+        d="M5.5 15 q3 -5 6 -2 t6 -4"
+        stroke="#b8432f"
+        stroke-width="1.6"
+        fill="none"
+        stroke-dasharray="2 2"
+      />
+    </g>
+  ),
+  basket: (
+    <g>
+      <path d="M6 11 C 6 1.5, 18 1.5, 18 11" fill="none" stroke="#7a4b2a" stroke-width="2.4" />
+      <path d="M3 10.5 H21 L19 20.5 H5 Z" fill="#c48a55" {...S} />
+      <path
+        d="M4 14 H20 M4.6 17.4 H19.4 M9 11 L9.8 20 M15 11 L14.2 20"
+        stroke="#7a4b2a"
+        stroke-width="1.2"
+      />
+    </g>
+  ),
+  flame: (
+    <g>
+      <path
+        d="M12 2 C 17 7, 20 11, 19 15.5 C 18 20, 15 22, 12 22 C 9 22, 6 20, 5 15.5 C 4.5 12, 8 10.5, 8 7 C 10 8, 12 5.5, 12 2 Z"
+        fill="#f08a2c"
+        {...S}
+      />
+      <path d="M12.5 11 C 15.5 14, 15.5 19, 12 19.5 C 8.5 19, 9 15, 12.5 11 Z" fill="#ffd45e" />
+    </g>
+  ),
+  wish: (
+    <g>
+      <path
+        d="M4 4 H20 A2 2 0 0 1 22 6 V14 A2 2 0 0 1 20 16 H12 L7 21 V16 H4 A2 2 0 0 1 2 14 V6 A2 2 0 0 1 4 4 Z"
+        fill="#fff8e0"
+        {...S}
+      />
+      <path
+        d="M12 6 L13.2 8.8 L16.2 9 L13.9 11 L14.6 14 L12 12.3 L9.4 14 L10.1 11 L7.8 9 L10.8 8.8 Z"
+        fill="#f2b134"
+      />
+    </g>
+  ),
   trash: (
     <g
       fill="none"
@@ -688,6 +735,83 @@ const INGREDIENTS: Record<IngredientId, JSX.Element> = {
   crown: (
     <path d="M3.5 18 L2.5 7 L8 11.5 L12 4.5 L16 11.5 L21.5 7 L20.5 18 Z" fill="#f2c14e" {...S} />
   ),
+  pumpkin: (
+    <g>
+      <path
+        d="M12 7 q-1 -3 1.5 -5"
+        stroke="#4f7a35"
+        stroke-width="2.2"
+        fill="none"
+        stroke-linecap="round"
+      />
+      <g fill="#e8812e" {...S} stroke-width={1.3}>
+        <ellipse cx="6.8" cy="14" rx="4.4" ry="6.2" />
+        <ellipse cx="17.2" cy="14" rx="4.4" ry="6.2" />
+        <ellipse cx="12" cy="14.2" rx="4.6" ry="7" />
+      </g>
+      <path
+        d="M10.4 10 q-1.2 3 -0.4 6"
+        stroke="#ffc07a"
+        stroke-width="1.3"
+        fill="none"
+        stroke-linecap="round"
+      />
+    </g>
+  ),
+  nut: (
+    <g>
+      <path d="M6 10 C 5.5 17, 9 21, 12 22 C 15 21, 18.5 17, 18 10 Z" fill="#c48a4a" {...S} />
+      <path
+        d="M4.5 10.5 C 4 5.5, 8 3.8, 12 3.8 C 16 3.8, 20 5.5, 19.5 10.5 Z"
+        fill="#7a5230"
+        {...S}
+      />
+      <path d="M12 3.8 V1.6" stroke={INK} stroke-width="2" stroke-linecap="round" />
+      <path d="M7 7.6 l2 1.6 M11 6.4 l2 1.6 M15 7.2 l2 1.6" stroke="#4a2c18" stroke-width="1.1" />
+      <path
+        d="M9 13 q0 3 1.6 5"
+        stroke="#f0c48a"
+        stroke-width="1.3"
+        fill="none"
+        stroke-linecap="round"
+      />
+    </g>
+  ),
+  crystal: (
+    <g>
+      <path d="M12 2 L16.5 8 L14.5 21.5 L9.5 21.5 L7.5 8 Z" fill="#6fd3cf" {...S} />
+      <path
+        d="M6.5 11 L8.8 14 L9.5 21.5 L5 21.5 L3.5 14.5 Z"
+        fill="#4fb0b8"
+        {...S}
+        stroke-width={1.3}
+      />
+      <path
+        d="M17.5 11 L20.5 14.5 L19 21.5 L14.5 21.5 L15.2 14 Z"
+        fill="#4fb0b8"
+        {...S}
+        stroke-width={1.3}
+      />
+      <path d="M12 2 V21 M7.5 8 H16.5" stroke="#dffaf6" stroke-width="1" opacity="0.8" />
+    </g>
+  ),
+  kelp: (
+    <g>
+      <path
+        d="M12 22 C 8 18, 15 15, 11 11 C 8 8, 13 6, 11.5 2 C 17 5, 13.5 8.5, 15.5 11 C 18 15, 12.5 17.5, 15 22 Z"
+        fill="#3f8a5a"
+        {...S}
+        stroke-width={1.4}
+      />
+      <path
+        d="M8 22 C 5 18, 8.5 16.5, 6 13.5 C 4.5 11.5, 6 10, 5.5 8 C 9.5 11, 7.5 13, 9.2 15.5 C 10.5 18, 9 20, 10.5 22 Z"
+        fill="#5fae6f"
+        {...S}
+        stroke-width={1.2}
+      />
+      <circle cx="18.5" cy="6" r="1.6" fill="none" stroke="#9fd8e8" stroke-width="1.2" />
+    </g>
+  ),
 };
 
 export function IngredientIcon({ id, ...props }: IconProps & { id: IngredientId }) {
@@ -719,6 +843,10 @@ export const INGREDIENT_NAMES: Record<IngredientId, string> = {
   bone: 'Bone',
   sock: 'Sock',
   crown: 'Royalty',
+  pumpkin: 'Pumpkin',
+  nut: 'Nuts',
+  crystal: 'Crystal',
+  kelp: 'Kelp',
 };
 
 // ── Recipes (40 x 40) ─────────────────────────────────────────────────────
@@ -1067,6 +1195,225 @@ const RECIPES: Record<RecipeIconId, JSX.Element> = {
       />
       <circle cx="31" cy="19" r="3.4" fill="#d9483b" {...S} stroke-width={1.2} />
       <path d="M31 15.6 q0 -2 1.5 -3" stroke="#6b4226" stroke-width="1.2" fill="none" />
+    </g>
+  ),
+  salad: (
+    <g>
+      <g {...S} stroke-width={1.3}>
+        <path
+          d="M7 20 C 3 12, 11 7, 15 13 C 15 6, 25 6, 25 13 C 30 7, 37 13, 33 20 Z"
+          fill="#7fb85a"
+        />
+        <circle cx="14" cy="16.5" r="2.4" fill="#6b3b8c" />
+        <circle cx="26" cy="15.5" r="2.4" fill="#d9483b" />
+        <ellipse cx="20" cy="13" rx="2.6" ry="2" fill="#c48a4a" />
+      </g>
+      <Bowl soup="#5d9a3a" />
+    </g>
+  ),
+  porridge: (
+    <g>
+      <Steam />
+      <Bowl soup="#ecd9b0">
+        <g {...S} stroke-width={1}>
+          <ellipse cx="15" cy="19.5" rx="2.4" ry="1.7" fill="#a0673a" />
+          <ellipse cx="25" cy="20" rx="2.4" ry="1.7" fill="#a0673a" />
+          <path d="M17 18.5 q3 2.6 6 0" fill="none" stroke="#e8a53a" stroke-width="1.8" />
+        </g>
+      </Bowl>
+    </g>
+  ),
+  soup: (
+    <g>
+      <Steam />
+      <Bowl soup="#e8812e">
+        <g {...S} stroke-width={1}>
+          <path d="M13 19.5 q3 -2.4 6 0 t6 0" fill="none" stroke="#fff1d0" stroke-width="1.8" />
+          <path d="M26 17.5 q3 0 3 2.6 q-3 0 -3 -2.6 Z" fill="#6fae4f" />
+        </g>
+      </Bowl>
+    </g>
+  ),
+  noodles: (
+    <g>
+      <path
+        d="M24 17 L35 2 M28 18 L38 5"
+        stroke="#a0673a"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      />
+      <Bowl soup="#c9d89a">
+        <g fill="none" stroke-linecap="round">
+          <path d="M9 19 q3 -5 6 0 t6 0 t6 0" stroke="#3f8a5a" stroke-width="2.4" />
+          <path d="M11 21 q3 -3 6 0 t6 0 t5 0" stroke="#f3e3bd" stroke-width="2" />
+          <path d="M23 14 q-1 4 1 6" stroke="#3f8a5a" stroke-width="2.4" />
+        </g>
+      </Bowl>
+    </g>
+  ),
+  toastie: (
+    <g>
+      <ellipse cx="20" cy="33" rx="17" ry="4" fill="#d8c3a0" {...S} />
+      <path d="M5 28 L30 28 L35 12 L14 9 Z" fill="#e0ab62" {...S} />
+      <path d="M5 28 L30 28 L30.5 32 L6 32 Z" fill="#b8763a" {...S} />
+      <path
+        d="M6 29 L30 29 q0 3 -2 3.4 q-1 3.4 -3 0 h-5 q-1.4 4.4 -3.4 0 h-7 q-3 0 -3.6 -3.4 Z"
+        fill="#ffd34f"
+        {...S}
+        stroke-width={1.2}
+      />
+      <path
+        d="M15 13 L11 25 M21 14 L18 25 M27 15 L25 25"
+        stroke="#a0622c"
+        stroke-width="1.8"
+        stroke-linecap="round"
+      />
+    </g>
+  ),
+  omelette: (
+    <g>
+      <path d="M33 22 L39 19" stroke={INK} stroke-width="5" stroke-linecap="round" />
+      <ellipse cx="19" cy="25" rx="17" ry="9.5" fill="#4a4f55" {...S} />
+      <path d="M5 23 C 6 13, 32 12, 33 23 C 28 30, 10 31, 5 23 Z" fill="#ffd45e" {...S} />
+      <path d="M7 24 C 14 28, 25 28, 31 23" stroke="#d99a2b" stroke-width="1.6" fill="none" />
+      <g {...S} stroke-width={1}>
+        <circle cx="14" cy="19.5" r="2" fill="#6fae4f" />
+        <circle cx="24" cy="18.5" r="2.2" fill="#d9483b" />
+        <circle cx="19" cy="22.5" r="1.7" fill="#e8cfa8" />
+      </g>
+    </g>
+  ),
+  rockcake: (
+    <g>
+      <ellipse cx="20" cy="33" rx="16" ry="4.5" fill="#d8c3a0" {...S} />
+      <path
+        d="M7 31 C 4 24, 9 20, 12 18 C 14 11, 24 10, 27 17 C 33 19, 36 26, 33 31 C 25 35, 14 35, 7 31 Z"
+        fill="#a8743f"
+        {...S}
+      />
+      <g {...S} stroke-width={1.1}>
+        <path d="M18 16 L22 9 L25 16 L22 20 Z" fill="#6fd3cf" />
+        <path d="M11 24 L14 20 L16 25 L13 28 Z" fill="#6fd3cf" />
+        <circle cx="25" cy="25" r="2" fill="#5a2a14" />
+        <circle cx="19" cy="28.5" r="1.7" fill="#5a2a14" />
+        <circle cx="30" cy="28" r="1.5" fill="#5a2a14" />
+      </g>
+    </g>
+  ),
+  cocoa: (
+    <g>
+      <path d="M29 17 C 37 17, 37 29, 28 29" fill="none" stroke={INK} stroke-width="6" />
+      <path d="M29 17 C 37 17, 37 29, 28 29" fill="none" stroke="#3f4f8a" stroke-width="3" />
+      <path d="M6 14 L30 14 C 31 28, 26 36, 18 36 C 10 36, 5 28, 6 14 Z" fill="#3f4f8a" {...S} />
+      <ellipse cx="18" cy="14" rx="12" ry="3.8" fill="#7a4b2a" {...S} />
+      <path
+        d="M12 13 q1.5 -2.4 3.4 -0.4 q2 -2.4 4 0 q2.4 -1.4 3.2 0.6 q-5 3.4 -10.6 -0.2 Z"
+        fill="#fff8e8"
+        {...S}
+        stroke-width={1}
+      />
+      <path
+        d="M18 21 l1.5 3.4 l3.7 0.3 l-2.8 2.4 l0.9 3.6 l-3.3 -2 l-3.3 2 l0.9 -3.6 l-2.8 -2.4 l3.7 -0.3 Z"
+        fill="#ffd45e"
+        stroke={INK}
+        stroke-width="1"
+      />
+      <path
+        d="M13 8 q-2 -2 0 -4 M22 8 q-2 -2 0 -5"
+        stroke="#fff4dc"
+        stroke-width="1.6"
+        fill="none"
+        stroke-linecap="round"
+      />
+    </g>
+  ),
+  wings: (
+    <g>
+      <ellipse cx="20" cy="33" rx="17" ry="4.5" fill="#d8c3a0" {...S} />
+      <g fill="#c9622a" {...S}>
+        <path d="M5 28 C 2 20, 9 14, 14 18 L20 12 C 22 10, 25 13, 23 15 L17 23 C 17 29, 9 32, 5 28 Z" />
+        <path d="M18 31 C 14 24, 21 17, 27 21 L32 15 C 34 13, 37 16, 35 18 L31 26 C 31 32, 22 35, 18 31 Z" />
+      </g>
+      <path
+        d="M8 22 q2 -3 5 -2 M22 25 q2 -3 5 -2"
+        stroke="#f3a467"
+        stroke-width="1.6"
+        fill="none"
+        stroke-linecap="round"
+      />
+      <path
+        d="M27 9 q-2 -3 0 -6 M12 10 q-2 -3 0 -6"
+        stroke="#fff4dc"
+        stroke-width="1.5"
+        fill="none"
+        stroke-linecap="round"
+        opacity="0.8"
+      />
+    </g>
+  ),
+  dumplings: (
+    <g>
+      <path d="M4 26 L36 26 L34 36 L6 36 Z" fill="#c48a55" {...S} />
+      <path d="M5 30 H35" stroke="#7a4b2a" stroke-width="1.4" />
+      <g fill="#f7ead0" {...S}>
+        <path d="M13 16 C 13 9, 27 9, 27 16 C 27 20, 13 20, 13 16 Z" />
+        <path d="M5 25 C 5 17, 19 17, 19 25 C 18 28, 6 28, 5 25 Z" />
+        <path d="M21 25 C 21 17, 35 17, 35 25 C 34 28, 22 28, 21 25 Z" />
+      </g>
+      <path
+        d="M17 13 l3 -2 l3 2 M9 21.5 l3 -2 l3 2 M25 21.5 l3 -2 l3 2"
+        stroke="#b8925a"
+        stroke-width="1.4"
+        fill="none"
+        stroke-linecap="round"
+      />
+    </g>
+  ),
+  pancakes: (
+    <g>
+      <ellipse cx="20" cy="33" rx="17" ry="4.5" fill="#d8c3a0" {...S} />
+      <g fill="#e0a34e" {...S}>
+        <ellipse cx="20" cy="29" rx="13.5" ry="4.6" />
+        <ellipse cx="20" cy="24.5" rx="13" ry="4.6" />
+        <ellipse cx="20" cy="20" rx="12.5" ry="4.6" />
+      </g>
+      <path
+        d="M12 19 C 14 23, 13 27, 15 27 C 17 27, 16 22.5, 20 22.5 C 25 22.5, 24 26, 26 26 C 28 26, 27 21, 28.5 19 Z"
+        fill="#c9622a"
+        {...S}
+        stroke-width={1.1}
+      />
+      <path
+        d="M20 3 C 25 8, 26 12, 24 15 C 23 18, 17 18, 16 15 C 15 12, 18 11, 17.5 8 C 19 9, 20 6, 20 3 Z"
+        fill="#f08a2c"
+        {...S}
+        stroke-width={1.3}
+      />
+      <path d="M20.5 10 C 22.5 13, 22 16, 20 16 C 18 16, 18.5 13, 20.5 10 Z" fill="#ffd45e" />
+    </g>
+  ),
+  platter: (
+    <g>
+      <ellipse cx="20" cy="29" rx="18.5" ry="7.5" fill="#cfd6da" {...S} />
+      <ellipse cx="20" cy="28" rx="14.5" ry="5" fill="#eef3f5" />
+      <path
+        d="M4 22 C 9 12, 23 12, 28 21 L36 14 L34 23 L36.5 29 L28 25 C 22 32, 9 31, 4 22 Z"
+        fill="#4f8fb8"
+        {...S}
+      />
+      <path
+        d="M12 17 C 14 21, 14 24, 12 27 M17 20 q2 2 0 4 M21.5 20 q2 2 0 4"
+        stroke="#2f5f80"
+        stroke-width="1.4"
+        fill="none"
+      />
+      <circle cx="9" cy="20.5" r="1.4" fill={INK} />
+      <path
+        d="M12 12 L14 5 L18 9 L21 4 L23.5 9 L28 6 L27 13 Z"
+        fill="#f2c14e"
+        {...S}
+        stroke-width={1.3}
+      />
     </g>
   ),
 };

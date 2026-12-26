@@ -1,4 +1,12 @@
-# Tavern art pipeline
+# Art
+
+- **Tavern, furniture, Barley:** rendered from code with Blender (`blender/`, see below).
+- **Guests, townsfolk and outdoor hosts:** AI-generated pictures. `portraits/characters.json` holds
+  the briefs, and `portraits/slice.py` cuts the generated expression sheets into the transparent
+  portraits in `src/ui/art/renders/` and lists them in `manifest.json`.
+- **Outdoor places:** AI-generated scenes in `src/ui/art/places/` (900 x 1600, plus thumbnails).
+
+## Tavern art pipeline
 
 The tavern, its furniture and Barley are 3D scenes built in code with Blender's Python module
 and path-traced with Cycles. Nothing is hand-painted and there are no image or model files to

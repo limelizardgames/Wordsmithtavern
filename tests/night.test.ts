@@ -25,6 +25,8 @@ const fullPayout: Payout = {
   tip: 6,
   favorite: 0,
   bonusWords: 1,
+  fresh: 0,
+  request: 0,
   total: 19,
   xp: 16,
   stars: 5,

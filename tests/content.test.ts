@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import type { IngredientId } from '../src/game/types';
+import { INGREDIENT_NAMES } from '../src/ui/art/Icons';
+import { placeImage, portraitImage } from '../src/ui/art/renders';
 import { CONTENT } from '../src/content';
 import { BARLEY, REVIEWS } from '../src/content/barley';
 import { FURNITURE_SLOTS } from '../src/content/furniture';
@@ -49,6 +52,25 @@ describe('content integrity', () => {
     // Every special furniture piece is somebody's keepsake (so none is unobtainable).
     for (const f of CONTENT.furnitureList.filter((x) => x.special)) {
       expect(specials.has(f.id), f.id).toBe(true);
+    }
+  });
+
+  it('gives every place a host with a rendered portrait, a view and useful finds', () => {
+    for (const p of CONTENT.placeList) {
+      expect(portraitImage(p.host.portrait.art!, 'neutral'), p.id).toBeTruthy();
+      expect(placeImage(p.id), p.id).toBeTruthy();
+      expect(placeImage(p.id, true), p.id).toBeTruthy();
+      expect(p.hello.length, p.id).toBeGreaterThan(0);
+      for (const id of Object.keys(p.finds)) expect(INGREDIENT_NAMES, p.id).toHaveProperty(id);
+    }
+  });
+
+  it('only asks for recipe ingredients that can be found by the time the recipe unlocks', () => {
+    for (const r of CONTENT.recipeList) {
+      for (const id of Object.keys(r.needs ?? {}) as IngredientId[]) {
+        const sources = CONTENT.placeList.filter((p) => p.finds[id] && p.level <= r.unlockLevel);
+        expect(sources.length, `${r.id} needs ${id}`).toBeGreaterThan(0);
+      }
     }
   });
 

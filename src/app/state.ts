@@ -3,12 +3,23 @@ import { CONTENT } from '../content';
 import { totalBonuses } from '../game/bonuses';
 import type { Dictionary } from '../game/dictionary';
 import type { GrantedReward, LevelNews } from '../game/night';
+import { withTheme } from '../game/themes';
+import { errandDone, errandText, recordErrand, type ErrandKind } from '../game/errands';
 import { levelFromXp, levelProgress } from '../game/progression';
 import { createNewSave, type SaveData } from '../game/save';
 import type { DialogueLine, PortraitSpec } from '../game/types';
 
 export type Screen =
-  'loading' | 'title' | 'hub' | 'service' | 'summary' | 'shop' | 'recipes' | 'guests';
+  | 'loading'
+  | 'title'
+  | 'hub'
+  | 'service'
+  | 'summary'
+  | 'shop'
+  | 'recipes'
+  | 'guests'
+  | 'map'
+  | 'outing';
 
 export const screen = signal<Screen>('loading');
 export const save = signal<SaveData>(createNewSave(CONTENT.newGame));
@@ -19,7 +30,13 @@ export const appActive = signal(true);
 
 export const level = computed(() => levelFromXp(save.value.xp));
 export const renown = computed(() => levelProgress(save.value.xp));
-export const bonuses = computed(() => totalBonuses(save.value.furniture.placed, CONTENT.furniture));
+/** Furniture bonuses plus tonight's theme, if there is one. */
+export const bonuses = computed(() =>
+  withTheme(
+    totalBonuses(save.value.furniture.placed, CONTENT.furniture),
+    save.value.shift?.day ?? save.value.day,
+  ),
+);
 
 export function updateSave(fn: (s: SaveData) => SaveData) {
   save.value = fn(save.value);
@@ -39,6 +56,7 @@ export type Modal =
   | { kind: 'daily'; amount: number; streak: number }
   | { kind: 'hint' }
   | { kind: 'serveEarly' }
+  | { kind: 'errands' }
   | { kind: 'resume' }
   | {
       kind: 'confirm';
@@ -123,4 +141,16 @@ export function toast(text: string, icon?: Toast['icon']) {
   setTimeout(() => {
     toasts.value = toasts.value.filter((x) => x.id !== t.id);
   }, 2600);
+}
+
+// ── Errands ──────────────────────────────────────────────────────────────
+/** Counts towards Barley's to-do list, and says so when something gets ticked off. */
+export function noteErrand(kind: ErrandKind, amount = 1) {
+  const before = save.value.errands.list;
+  updateSave((s) => recordErrand(s, kind, amount));
+  save.value.errands.list.forEach((e, i) => {
+    if (errandDone(e) && before[i] && !errandDone(before[i]!)) {
+      toast(`Errand done: ${errandText(e)}`, 'star');
+    }
+  });
 }

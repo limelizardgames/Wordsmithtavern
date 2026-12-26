@@ -11,6 +11,7 @@ import {
   type ServiceState,
 } from '../../app/service';
 import { bonuses, openModal, save } from '../../app/state';
+import { themeForNight } from '../../game/themes';
 import { hintCost } from '../../game/economy';
 import { Barley } from '../art/Barley';
 import { Icon } from '../art/Icons';
@@ -35,6 +36,8 @@ function PayoutPop({ s }: { s: ServiceState }) {
         {p.tip > 0 && <span>tip {p.tip}</span>}
         {p.favorite > 0 && <span>favourite +{p.favorite}</span>}
         {p.bonusWords > 0 && <span>tip jar +{p.bonusWords}</span>}
+        {p.fresh > 0 && <span>fresh +{p.fresh}</span>}
+        {p.request > 0 && <span>wish +{p.request}</span>}
         <span>renown +{p.xp}</span>
       </div>
       <Stars value={p.stars} size={18} />
@@ -90,7 +93,12 @@ export function ServiceScreen() {
         title={`Night ${shift?.day ?? save.value.day}`}
         subtitle={
           shift && s
-            ? `Guest ${Math.min(shift.index + (s.payout ? 0 : 1), shift.customers.length)} of ${shift.customers.length}`
+            ? [
+                `Guest ${Math.min(shift.index + (s.payout ? 0 : 1), shift.customers.length)} of ${shift.customers.length}`,
+                themeForNight(shift.day)?.name,
+              ]
+                .filter(Boolean)
+                .join(' · ')
             : undefined
         }
         right={
